@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <!-- Page Information -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Calculator</title>
+    <!-- styles -->
+    <link rel="stylesheet" href="weather.css">
+</head>
+  
+<body>
+    <!-- Here's a button. When you press it, it refreshes the widget. -->
+    <form>
+        <input id="refresh" type = "submit" name = "refresh" value = "Refresh" >
+    </form>
+    <!-- initialize the weather widget with some default information so that this page passes the w3 checker-->
+    <div class="weather" id="OBJECT_9">
+        <div class="weather-loc" id='OBJECT_10'></div>
+        <strong id='OBJECT_17'></strong>
+        <div class="weather-humidity" id='OBJECT_11'></div>
+        <div class="weather-temp"  id='OBJECT_12'>&nbsp;</div>
+        <div>
+            <img class="weather-tomorrow"  src='http://us.yimg.com/i/us/nws/weather/gr/5ds.png' alt="filler" id='OBJECT_13'>
+            <img class="weather-dayaftertomorrow"  id='OBJECT_14' src='http://us.yimg.com/i/us/nws/weather/gr/5ds.png' alt="filler">
+        </div>
+    </div>
+
+    <!-- put the script in for the widget updating using ajax-->
+    <script>
+        // Simple function to use the fetch api to get information for the weather widget and then update the widget.
+        function fetchWeather() {
+                    // using the Fetch API
+                    fetch("https://classes.engineering.wustl.edu/cse330/content/weather_json.php").then(function (response) {
+            return response.json();
+        }).then(function (json) {
+            postWeather(json);
+            // console.log(json); // I like to be able to see the extra information in the console, but I took it out to keep the app clean.
+        }).catch(error => console.error('Error:',error));
+        }
+        
+        // When the page finishes loading, get the weather update. 
+        document.addEventListener("DOMContentLoaded", fetchWeather, false);
+
+        // simple function to write the information for the weather widget to the weather widget.
+        function postWeather(content){
+            // and all of this is pretty rudimentary and obvious.
+            document.getElementById("OBJECT_10").textContent = content.location.city;
+            document.getElementById("OBJECT_17").textContent = content.location.state;
+            document.getElementById("OBJECT_11").textContent = content.atmosphere.humidity;
+            document.getElementById('OBJECT_12').textContent = content.current.temp;
+            document.getElementById('OBJECT_13').src ='http://us.yimg.com/i/us/nws/weather/gr/' + content.current.code + 'ds.png';
+            document.getElementById('OBJECT_14').src ='http://us.yimg.com/i/us/nws/weather/gr/' + content.tomorrow.code + 'ds.png';
+        }
+    
+        // Button to refresh the widget on command. 
+        const refresh = document.getElementById('refresh');
+        // added to the page. 
+        refresh.addEventListener('click', fetchWeather);
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,19 @@
+Intended Functionalities:
+    Calendar
+        Events can be added, modified, and deleted only by the creator
+            ✅cant add, delete, or modify event for someone else
+        Events have a title, date, and time
+            ✅
+        Users can log into the site, and they cannot view or manipulate events associated with other users
+            ✅
+        Calendars can be added, modified, and deleted only by the creator
+        Calendars can be shared.
+        Site functions intuitively.
+
+        Calendar:
+            login should re-initialize all variables.
+            On login: No calendar should be selected.
+            On logout: All irrelevant site functionality disappears.
+---------------
+Emojis
+⚠️✅❌❗❓

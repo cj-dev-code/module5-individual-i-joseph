@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Page Information -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simple Calculator</title>
+</head>
+<body>
+  <!-- Page Title -->
+  <h2>Simple Calculator</h2>
+<div>
+  <!-- Register Inputs for 2 numbers. Default value is 0, and these are number inputs, so they'll always be valid.-->
+  <label for="num1">Number 1:</label>
+  <input type="number" id="num1" value="0">
+  <label for="num2">Number 2:</label>
+  <input type="number" id="num2" value="0">
+</div>
+
+  <!-- Add one radio button for each operation. Radio buttons have the "checked" property. -->
+  <label for="op">Operation:</label>
+  <div>
+    <input type="radio" name="op" value="add" checked> Add
+    <input type="radio" name="op" value="subtract"> Subtract
+    <input type="radio" name="op" value="multiply"> Multiply
+    <input type="radio" name="op" value="divide"> Divide
+  </div>
+
+  <!-- output labels -->
+  <label for="result">Result:</label>
+  <input type="text" id="result" readonly>
+
+  <script>
+    // Once the DOM (and the page) is loaded:
+    document.addEventListener('DOMContentLoaded', function () {
+      // get the number and operation inputs.
+      const num1Input = document.getElementById('num1');
+      const num2Input = document.getElementById('num2');
+      // there are multiple operations, so we can get them all using querySelectorAll
+      // and iterate through them around the "checked" property.
+      const opInputs = document.querySelectorAll('input[name="op"]');
+      // this is our handle for the output label writing.
+      const resultInput = document.getElementById('result');
+
+      // Simple function to get the information out of the textboxes and do relevant calculus on it.
+      function calculateResult() {
+        // Get the information out of the text boxes.
+        const num1 = parseFloat(num1Input.value);
+        const num2 = parseFloat(num2Input.value);
+        let result = 0;
+
+        // do appropriate computations.
+        // Javascript has convenient results for malformed inputs, so we don't need to worry about case checking here.
+        opInputs.forEach(input => {
+          if (input.checked) {
+            switch (input.value) {
+              case 'add':
+                result = num1 + num2;
+                break;
+              case 'subtract':
+                result = num1 - num2;
+                break;
+              case 'multiply':
+                result = num1 * num2;
+                break;
+              case 'divide':
+                // javascript conveniently returns "Infinity" in the division by 0 case, so we don't even have to check for that.
+                result = num1 / num2;
+                break;
+            }
+          }
+        });
+        // write the computation's output to the output label.
+        resultInput.value = result;
+      }
+
+      // Attach event listeners: On any input, even malformed inputs, try to calculate the result. 
+      num1Input.addEventListener('input', calculateResult);
+      num2Input.addEventListener('input', calculateResult);
+      // Whenever any radio button is selected, try to calculate the result. 
+      opInputs.forEach(input => {
+        input.addEventListener('change', calculateResult);
+      });
+
+      // The initial calculation is 0 + 0 = 0. This updates the page accordingly. 
+      calculateResult();
+    });
+  </script>
+
+</body>
+</html>
